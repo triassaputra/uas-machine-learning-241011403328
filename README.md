@@ -1,6 +1,6 @@
 # Tugas UAS Machine Learning – K-Means, PCA, & Q-Learning
 
-Repositori ini berisi hasil pengerjaan Tugas UAS Mata Kuliah Machine Learning menggunakan implementasi mandiri berbasis NumPy (`StandardScaler`, `KMeans`, `silhouette_score`, `PCA`, `GridWorld`, `QLearning`, dan `draw_grid`), serta perbandingan dengan `scikit-learn` pada bagian Bonus.
+Repositori ini berisi hasil pengerjaan Tugas UAS Mata Kuliah Machine Learning menggunakan implementasi mandiri berbasis NumPy sesuai materi kuliah (`StandardScaler`, `KMeans`, `silhouette_score`, `PCA`, `GridWorld`, `QLearning`, dan `draw_grid`), serta perbandingan dengan `scikit-learn` pada bagian Bonus.
 
 ## Identitas Mahasiswa
 - **Nama:** Trias Saputra
@@ -47,14 +47,14 @@ uas-machine-learning-241011403328/
 - **Perbandingan Manual (`S=(0,0)` → `G=(6,0)`):**
   - Lewat lumpur `M=(3,1)` (`8` langkah): total reward **`+4`** (untuk `r_M = -10`)
   - Memutar tanpa lumpur (`10` langkah): total reward **`+11`**
-- **Random Agent (1000 episode):** `62` goal (`6.2%`), `916` hole (`91.6%`), `22` time out (`2.2%`).
+- **Random Agent (1000 episode):** `45` goal (`4.5%`), `931` hole (`93.1%`), `24` time out (`2.4%`).
 - **Hasil Q-Learning (`alpha=0.1, gamma=0.9, epsilon_decay=0.99, 500 episode`):**
-  - Rata-rata reward `50` episode pertama: **`-53.88`** → `50` episode terakhir: **`+10.36`** (`50/50` goal mulai episode `351–500`).
-  - Jalur optimal `agent.play()`: **`10` langkah**, **tidak melewati lumpur**, **total reward `+11`**.
+  - Rata-rata reward `50` episode pertama: **`-45.34`** → `50` episode terakhir: **`+8.56`** (`46–50/50` goal sejak episode `151–500`).
+  - Jalur optimal `agent.play(env)`: **`10` langkah**, **tidak melewati lumpur**, **total reward `+11`**.
 - **Eksperimen Reward Lumpur & Titik Impas:**
   - `r_M = -1` (`8` langkah, `+13`, lewat `M`), `r_M = -2` (`8` langkah, `+12`, lewat `M`), `r_M = -5` & `-10` (`10` langkah, `+11`, memutar).
-  - **Titik impas kedua jalur (`+11`):** **`r_M = -3`**; pengujian 5 `random_state` menunjukkan jalur bisa berbeda (`8` langkah lewat `M` pada seed `3, 42` vs `10` langkah memutar pada seed `28, 12, 64`).
-- **Eksperimen Hyperparameter:** `alpha=0.01` gagal mencapai `G` dalam `500` episode (`time out`), sedangkan `epsilon_decay=0.999` mempertahankan reward training rendah (`-22.62`, `epsilon ≈ 0.607` di episode ke-500) meski policy greedy sudah optimal (`+11`).
+  - **Titik impas kedua jalur (`+11`):** **`r_M = -3`**; pengujian 5 `random_state` menunjukkan jalur bisa berbeda (`8` langkah lewat `M` pada seed `28, 0` vs `10` langkah memutar pada seed `1, 7, 42`).
+- **Eksperimen Hyperparameter:** `alpha=0.01` gagal mencapai `G` dalam `500` episode (`time out`), sedangkan `epsilon_decay=0.999` mempertahankan reward training rendah (`-23.24`, `346` kali lubang, `epsilon ≈ 0.607` di episode ke-500) meski policy greedy sudah optimal (`+11`).
 
 ### Bonus – Perbandingan dengan `scikit-learn`
-- Metrik `inertia`, `silhouette_score`, `explained_variance_ratio_`, serta keanggotaan cluster (`pd.crosstab`) pada Bagian A dan B cocok 100% (hanya nomor label cluster yang terpermutasi dan tanda `+/-` *loading* PCA yang berlawanan akibat perbedaan `np.linalg.eigh` vs `SVD` + `svd_flip`).
+- Metrik `inertia`, `silhouette_score`, `explained_variance_ratio_`, *loading* PCA (termasuk tanda `+/-` berkat penyelarasan tanda materi), serta keanggotaan cluster (`pd.crosstab`) pada Bagian A dan B cocok 100% (hanya nomor label cluster yang terpermutasi).
